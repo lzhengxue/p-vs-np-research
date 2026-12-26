@@ -1,0 +1,10 @@
+# Local-only raw research artifacts (large; upstream copyright/licensing varies).
+# Keep only the explanatory README in Git; all downloaded files stay local.
+research/raw/*
+!research/raw/README.md
+research/verification/
+
+# Python / OS noise
+__pycache__/
+*.py[cod]
+.DS_Store

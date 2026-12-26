@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  push:
+    paths:
+      - "**/*.md"
+      - "data/**"
+      - "scripts/**"
+      - "source-files/**"
+      - ".github/workflows/validate.yml"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild generated docs from canonical JSON
+        run: python3 scripts/build_docs.py
+      - name: Fail if generated files drift
+        run: git diff --exit-code -- SOURCES.md TIMELINE.md data/timeline.csv
+      - name: Validate links, citations and checksums
+        run: python3 scripts/validate.py

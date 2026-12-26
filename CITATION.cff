@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using these metadata."
+type: report
+title: "P vs NP 公开研究综述（截至 2026-12-26）"
+abstract: >-
+  A Chinese-language literature survey of P vs NP through 2026-12-26,
+  covering historical papers, definitions, the 2026 public records on
+  ETH/SETH, 3SUM/APSP and VP != VNP, AI-related contributions, and source
+  documents.
+authors:
+  - name: "P vs NP Research Project"
+  - name: "lzhengxue"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/lzhengxue/p-vs-np-research"
+url: "https://github.com/lzhengxue/p-vs-np-research"
+keywords:
+  - P vs NP
+  - computational complexity
+  - exponential time hypothesis
+  - VP vs VNP
+  - artificial intelligence
+  - Lean 4
+  - research timeline

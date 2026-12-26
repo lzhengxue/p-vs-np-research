@@ -1,0 +1,762 @@
+{
+  "meta": {
+    "title": "P vs NP 研究时间轴",
+    "cutoff": "2026-12-26",
+    "timezone": "Asia/Shanghai",
+    "note": "日期多按公开论文、会议或首次公开时间记录；同日不同来源的时区差异在条目内说明。2026 年条目中的“声称/预印本”均属阶段性公开材料，尚待进一步审阅。"
+  },
+  "eras": [
+    {
+      "id": "foundations",
+      "title": "前史与奠基（1936–1973）",
+      "range": "1936–1973"
+    },
+    {
+      "id": "structure",
+      "title": "结构、下界与壁垒（1975–1999）",
+      "range": "1975–1999"
+    },
+    {
+      "id": "millennium",
+      "title": "千禧年问题与现代下界（2000–2023）",
+      "range": "2000–2023"
+    },
+    {
+      "id": "ai-prelude",
+      "title": "AI 相关成果与公开讨论（2022–2025）",
+      "range": "2022–2025"
+    },
+    {
+      "id": "ai-2026",
+      "title": "2026 年 9–12 月：公开材料",
+      "range": "2026-09–2026-12"
+    }
+  ],
+  "events": [
+    {
+      "id": "T001",
+      "sort": "1936-05-28",
+      "date": "1936",
+      "era": "foundations",
+      "title": "图灵：可计算数与停机问题",
+      "summary": "图灵机模型与可计算性、不可判定性为后来用“机器步数”测量问题难度提供了基础。它本身属于可计算性理论，与 P vs NP 不同。",
+      "sources": [
+        "turing1936"
+      ]
+    },
+    {
+      "id": "T002",
+      "sort": "1956-03-20",
+      "date": "1956-03-20",
+      "era": "foundations",
+      "title": "哥德尔致冯·诺依曼的信：复杂度的早期先声",
+      "summary": "哥德尔问：判定一个公式是否有长度 n 的证明，需要多少步？他提到线性或二次界，并把有限组合搜索与穷举联系起来。此信属于前现代先声，与现代 P vs NP 的正式陈述有层次差别。",
+      "sources": [
+        "godel1956"
+      ]
+    },
+    {
+      "id": "T003",
+      "sort": "1965-01-01",
+      "date": "1965",
+      "era": "foundations",
+      "title": "Cobham：用多项式时间刻画“可行计算”",
+      "summary": "Cobham 把多项式时间作为可行计算的形式标准；P 类概念的早期来源之一。",
+      "sources": [
+        "cobham1965"
+      ]
+    },
+    {
+      "id": "T004",
+      "sort": "1965-02-01",
+      "date": "1965",
+      "era": "foundations",
+      "title": "Edmonds：好算法与路径、树、花",
+      "summary": "Edmonds 清晰讨论“为何要避免穷举”，给出最大匹配的多项式时间算法；与 Cobham 同时期把多项式时间确立为“好算法”的标准。",
+      "sources": [
+        "edmonds1965"
+      ]
+    },
+    {
+      "id": "T005",
+      "sort": "1965-03-01",
+      "date": "1965",
+      "era": "foundations",
+      "title": "Hartmanis–Stearns：复杂度类与时间层级",
+      "summary": "建立时间/空间复杂度类与时间层级定理，使“不同问题具有不同固有复杂度”成为形式理论。",
+      "sources": [
+        "hartmanis1965"
+      ]
+    },
+    {
+      "id": "T006",
+      "sort": "1970-04-01",
+      "date": "1970",
+      "era": "foundations",
+      "title": "Savitch 定理：PSPACE = NPSPACE",
+      "summary": "NSPACE(s) ⊆ DSPACE(s²)，因此 PSPACE = NPSPACE。该结果表明部分非确定性可确定性地模拟到多项式平方空间。",
+      "sources": [
+        "savitch1970"
+      ]
+    },
+    {
+      "id": "T007",
+      "sort": "1971-05-03",
+      "date": "1971",
+      "era": "foundations",
+      "title": "Cook：定理证明的复杂度与 NP 完全性",
+      "summary": "Cook 用多项式归约把 NP 与 SAT 的变体联系起来；原文 Theorem 1 以 DNF 重言式表述，现代教材通常用 SAT。论文没有给出 P≠NP 的下界，但把问题变成了标准数学问题。",
+      "sources": [
+        "cook1971"
+      ]
+    },
+    {
+      "id": "T008",
+      "sort": "1972-01-01",
+      "date": "1972",
+      "era": "foundations",
+      "title": "Karp：21 个 NP 完全问题",
+      "summary": "Karp 用多项式多对一归约证明 21 个组合问题是 NP 完全，使 NP 完全性成为算法、优化与运筹学的通用语言。",
+      "sources": [
+        "karp1972"
+      ]
+    },
+    {
+      "id": "T009",
+      "sort": "1973-01-01",
+      "date": "1973",
+      "era": "foundations",
+      "title": "Levin 独立提出通用搜索问题",
+      "summary": "Levin 在苏联独立给出通用 NP 搜索问题及最优搜索思想。Clay 官方说明把 Cook 与 Levin 的工作并列为独立提出。",
+      "sources": [
+        "levin1973"
+      ]
+    },
+    {
+      "id": "T010",
+      "sort": "1975-01-01",
+      "date": "1975",
+      "era": "structure",
+      "title": "Ladner 定理：若 P≠NP，则存在 NP 中间问题",
+      "summary": "若 P≠NP，则在 P 与 NP 完全之间还有 NP 问题。它说明 P vs NP 的结构比二分更复杂；该定理为条件性结果。",
+      "sources": [
+        "ladner1975"
+      ]
+    },
+    {
+      "id": "T011",
+      "sort": "1975-10-01",
+      "date": "1975",
+      "era": "structure",
+      "title": "Baker–Gill–Solovay：相对化障碍",
+      "summary": "存在 oracle A 使 P^A=NP^A，也存在 oracle B 使 P^B≠NP^B。该结果表明相对化证明技术不能单独判定 P vs NP。",
+      "sources": [
+        "bgs1975"
+      ]
+    },
+    {
+      "id": "T012",
+      "sort": "1976-01-01",
+      "date": "1976",
+      "era": "structure",
+      "title": "Stockmeyer：多项式层级 PH",
+      "summary": "定义多项式层级 PH，用于描述 P vs NP 之外更细的复杂度结构。",
+      "sources": [
+        "stockmeyer1976"
+      ]
+    },
+    {
+      "id": "T013",
+      "sort": "1978-02-01",
+      "date": "1978",
+      "era": "structure",
+      "title": "RSA 公钥密码",
+      "summary": "RSA 把公钥密码建立在数论困难假设上。它与 P vs NP 处于不同层次；后来 Shor 算法在量子模型下破坏了 RSA 的假设，仍未解决 P vs NP。",
+      "sources": [
+        "rsa1978"
+      ]
+    },
+    {
+      "id": "T014",
+      "sort": "1979-04-30",
+      "date": "1979",
+      "era": "structure",
+      "title": "Valiant：代数复杂度类 VP 与 VNP",
+      "summary": "Valiant 建立以算术电路计算多项式为基础的代数复杂度理论；VP≠VNP 成为 P vs NP 的代数类比，两者属于不同计算模型。",
+      "sources": [
+        "valiant1979-algebra"
+      ]
+    },
+    {
+      "id": "T015",
+      "sort": "1979-08-01",
+      "date": "1979",
+      "era": "structure",
+      "title": "Valiant：permanent 的 #P 完全性与代数困难性",
+      "summary": "permanent 的 #P 完全性及 VNP 完全性（特征 ≠2 的域）确立了 permanent 与 polynomial-size determinant 的表征困难；特征 2 时 permanent=determinant。",
+      "sources": [
+        "valiant1979-permanent"
+      ]
+    },
+    {
+      "id": "T016",
+      "sort": "1980-04-28",
+      "date": "1980",
+      "era": "structure",
+      "title": "Karp–Lipton：非一致性与 PH 坍缩",
+      "summary": "若 NP⊆P/poly，则 PH 坍缩到 Σ₂^P。它把布尔电路下界与均匀复杂度结构联系起来。",
+      "sources": [
+        "karp-lipton1980"
+      ]
+    },
+    {
+      "id": "T017",
+      "sort": "1984-01-01",
+      "date": "1984",
+      "era": "structure",
+      "title": "AC⁰ 下界：PARITY 不在常数深度小电路内",
+      "summary": "Furst–Saxe–Sipser（与 Ajtai 1983 独立）证明 PARITY∉AC⁰；Håstad 1986 用切换引理给出近乎最优界。它只限制常数深度电路，不限制一般电路。",
+      "sources": [
+        "ac0-1984",
+        "hastad1986"
+      ]
+    },
+    {
+      "id": "T018",
+      "sort": "1986-05-01",
+      "date": "1986",
+      "era": "structure",
+      "title": "Håstad 切换引理",
+      "summary": "切换引理给出 AC⁰ 奇偶性下界；该引理用于若干电路下界证明。",
+      "sources": [
+        "hastad1986"
+      ]
+    },
+    {
+      "id": "T019",
+      "sort": "1987-01-01",
+      "date": "1987",
+      "era": "structure",
+      "title": "单调电路下界：CLIQUE 需要指数规模",
+      "summary": "Razborov 1985 与 Alon–Boppana 1987 证明单调电路计算 CLIQUE 需要指数规模。由于单调模型限制极强，这一路下界无法直接给一般电路的 P vs NP 证明。",
+      "sources": [
+        "alon-boppana1987"
+      ]
+    },
+    {
+      "id": "T020",
+      "sort": "1988-01-01",
+      "date": "1988",
+      "era": "structure",
+      "title": "Tardos：单调与非单调复杂度的指数间隙",
+      "summary": "Tardos 构造 P 中的函数，其单调复杂度相对非单调复杂度指数级更大。该结果给出单调与非单调电路复杂度之间的间隙。",
+      "sources": [
+        "tardos1988"
+      ]
+    },
+    {
+      "id": "T021",
+      "sort": "1991-01-01",
+      "date": "1991",
+      "era": "structure",
+      "title": "Toda 定理：PH ⊆ P^#P",
+      "summary": "整个多项式层级都可归约到计数问题 #P；计数在结构上很强，但 #P 与 P 的关系不同于 P vs NP。",
+      "sources": [
+        "toda1991"
+      ]
+    },
+    {
+      "id": "T022",
+      "sort": "1992-10-01",
+      "date": "1992",
+      "era": "structure",
+      "title": "IP = PSPACE",
+      "summary": "交互证明可刻画 PSPACE（Lund–Fortnow–Karloff–Nisan 的算术化路线；Shamir 1992 的简化证明）。这是非相对化证明技术的胜利，但没有判定 P vs NP。",
+      "sources": [
+        "ip-pspace1992"
+      ]
+    },
+    {
+      "id": "T023",
+      "sort": "1994-11-20",
+      "date": "1994",
+      "era": "structure",
+      "title": "Shor：量子多项式时间分解与离散对数",
+      "summary": "Shor 算法在量子计算模型下多项式时间分解整数、求离散对数（BQP）。它威胁 RSA/离散对数等具体密码假设，但不表明 NP⊆BQP，也未证明 P=NP。",
+      "sources": [
+        "shor1994"
+      ]
+    },
+    {
+      "id": "T024",
+      "sort": "1995-06-01",
+      "date": "1995",
+      "era": "structure",
+      "title": "Impagliazzo：平均情形复杂度的“五世界”",
+      "summary": "Algorithmica、Heuristica、Pessiland、Minicrypt、Cryptomania 是以平均情形复杂度和密码学原语为轴的条件性地图，尚未成为已证明的定理。",
+      "sources": [
+        "impagliazzo1995"
+      ]
+    },
+    {
+      "id": "T025",
+      "sort": "1997-06-01",
+      "date": "1997",
+      "era": "structure",
+      "title": "Razborov–Rudich：自然证明障碍",
+      "summary": "如果足够强的单向函数/伪随机函数存在，那么自然证明类技术无法给出 P/poly 超多项式下界；该结果界定了这类证明技术的适用条件。",
+      "sources": [
+        "razborov-rudich1997"
+      ]
+    },
+    {
+      "id": "T026",
+      "sort": "1998-01-01",
+      "date": "1998",
+      "era": "structure",
+      "title": "PCP 定理：NP = PCP[O(log n), O(1)]",
+      "summary": "Arora–Safra 与 Arora–Lund–Motwani–Sudan–Szegedy 证明 PCP 定理：每个 NP 证明都能以常数查询、对数随机位概率性检查。它催生大量近似硬度结果，与 P vs NP 不同。",
+      "sources": [
+        "arora-safra1998",
+        "almss1998"
+      ]
+    },
+    {
+      "id": "T027",
+      "sort": "2000-05-24",
+      "date": "2000-05-24",
+      "era": "millennium",
+      "title": "Clay 千禧年问题；P vs NP 成为百万美元悬赏问题",
+      "summary": "Clay Mathematics Institute 将 P vs NP 列为七个千禧年问题之一。2018 年修订的奖金规则要求合格刊物发表、两年等待期和全球数学界普遍接受。",
+      "sources": [
+        "clay-pnp",
+        "clay-rules",
+        "cook-clay"
+      ]
+    },
+    {
+      "id": "T028",
+      "sort": "2001-03-01",
+      "date": "2001",
+      "era": "millennium",
+      "title": "ETH：指数时间假设被形式化",
+      "summary": "Impagliazzo–Paturi（以及随后的 Zane 等）把 3-SAT 至少需要 2^{Ω(n)} 时间的直觉形式化。ETH ⇒ P≠NP；2026 年 10 月，两套 AI 生成的算法/Lean 声称否证 ETH（见 T048–T054）。",
+      "sources": [
+        "ip2001",
+        "ipz2001"
+      ]
+    },
+    {
+      "id": "T029",
+      "sort": "2001-01-01",
+      "date": "2001",
+      "era": "millennium",
+      "title": "Mulmuley–Sohoni：GCT 研究纲领",
+      "summary": "几何复杂性理论（GCT）试图用代数几何与表示论分离 permanent 与 determinant，进而研究 P vs NP。它是长期路线，尚处于研究纲领阶段。",
+      "sources": [
+        "gct2001"
+      ]
+    },
+    {
+      "id": "T030",
+      "sort": "2002-05-19",
+      "date": "2002",
+      "era": "millennium",
+      "title": "Khot：Unique Games Conjecture",
+      "summary": "唯一游戏猜想（UGC）是近似硬度与约束满足问题的强假设。据 2026 年复杂性年度回顾，OpenAI 随后声称证明 UGC；该证明未作独立核验。",
+      "sources": [
+        "khot2002"
+      ]
+    },
+    {
+      "id": "T031",
+      "sort": "2007-06-01",
+      "date": "2007",
+      "era": "millennium",
+      "title": "Dinur：间隙放大的 PCP 证明",
+      "summary": "Dinur 给出更组合、可迭代的 PCP 定理证明（STOC 2006；JACM 2007），使 PCP 技术更易传播与拓展。",
+      "sources": [
+        "dinur2007"
+      ]
+    },
+    {
+      "id": "T032",
+      "sort": "2009-02-01",
+      "date": "2008/2009",
+      "era": "millennium",
+      "title": "Aaronson–Wigderson：代数化作为新壁垒",
+      "summary": "“代数化”把相对化障碍推广到允许低次代数扩张 oracle 的证明技术。",
+      "sources": [
+        "algebrization2009"
+      ]
+    },
+    {
+      "id": "T033",
+      "sort": "2010-08-06",
+      "date": "2010-08-06",
+      "era": "millennium",
+      "title": "Deolalikar 发布 103 页 P≠NP 手稿；随后出现公开批评",
+      "summary": "Vinay Deolalikar 向同行发送 103 页草稿；随后公开讨论指出其论证对 2-SAT、XOR-SAT 等也成立，以及有限模型论部分的问题。该手稿未在同行评审期刊发表。",
+      "sources": [
+        "aaronson2010-eight",
+        "mitnews2010"
+      ]
+    },
+    {
+      "id": "T034",
+      "sort": "2011-06-06",
+      "date": "2011/2014",
+      "era": "millennium",
+      "title": "Ryan Williams：NEXP ⊄ ACC⁰",
+      "summary": "通过“非平凡 SAT 算法推出电路下界”的算法方法，Williams 证明 NEXP 不在 ACC⁰ 中（CCC 2011；JACM 2014）。该结果给出 NEXP 与 ACC⁰ 的分离。",
+      "sources": [
+        "williams2014"
+      ]
+    },
+    {
+      "id": "T035",
+      "sort": "2016-10-01",
+      "date": "2016",
+      "era": "millennium",
+      "title": "一般布尔电路的显式线性下界：约 3.012n",
+      "summary": "Find–Golovnev–Hirsch–Kulikov 把一般布尔电路的显式下界从约 3n 改进到约 3.012n−o(n)。这只是线性下界，凸显一般电路下界为什么难以推到超多项式。",
+      "sources": [
+        "fghk2016"
+      ]
+    },
+    {
+      "id": "T036",
+      "sort": "2017-08-11",
+      "date": "2017-08-11",
+      "era": "millennium",
+      "title": "Norbert Blum 发布 P≠NP 预印本；作者发布更正",
+      "summary": "Blum 的预印本受到公开讨论；约两个月后，作者发布技术说明，称 Theorem 6 由于 Tardos 函数相关错误不成立，并修改了论文标题/版本。",
+      "sources": [
+        "blum2017",
+        "blum-correction2017"
+      ]
+    },
+    {
+      "id": "T037",
+      "sort": "2023-09-11",
+      "date": "2023-09-11",
+      "era": "millennium",
+      "title": "GPT-4 P vs NP pilot：proof schema",
+      "summary": "作者让 GPT-4 生成 97 轮“证明对话”，并将该工作定位为 proof schema/研究议程。",
+      "sources": [
+        "gpt4-2023"
+      ]
+    },
+    {
+      "id": "T038",
+      "sort": "2022-10-05",
+      "date": "2022-10-05",
+      "era": "ai-prelude",
+      "title": "AlphaTensor：用强化学习发现矩阵乘法方案",
+      "summary": "AlphaTensor 发现固定尺寸的矩阵乘法张量分解，例如 GF(2) 上 4×4 用 47 次标量乘法（Strassen 49 次）。这是具体算法构造，与 P vs NP 证明处于不同层次。",
+      "sources": [
+        "alphatensor2022"
+      ]
+    },
+    {
+      "id": "T039",
+      "sort": "2023-12-14",
+      "date": "2023-12-14（在线）",
+      "era": "ai-prelude",
+      "title": "FunSearch：LLM 程序搜索找到新的组合构造",
+      "summary": "FunSearch 在 F₃⁸ 上找到 512 元 cap set，并改进在线装箱启发式；论文发表于 Nature 625（2024）。它展示自动发现可验证构造，但未解决 cap-set 或 P vs NP 猜想。",
+      "sources": [
+        "funsearch2024"
+      ]
+    },
+    {
+      "id": "T040",
+      "sort": "2024-01-17",
+      "date": "2024-01-17",
+      "era": "ai-prelude",
+      "title": "AlphaGeometry：奥林匹克几何的符号证明",
+      "summary": "AlphaGeometry 在 IMO 几何题基准上解出 25/30，并由符号演绎引擎产生可检查证明。这是竞赛几何 benchmark，与开放问题 P vs NP 无关。",
+      "sources": [
+        "alphageometry2024"
+      ]
+    },
+    {
+      "id": "T041",
+      "sort": "2024-07-25",
+      "date": "2024-07-25",
+      "era": "ai-prelude",
+      "title": "AlphaProof 与 AlphaGeometry 2：IMO 2024 银牌",
+      "summary": "DeepMind 的 AlphaProof 系统在 IMO 2024 获 28/42 分（银牌）；题目先由人翻译为 Lean，系统给出形式化证明。它说明形式化证明搜索的能力提升，但不涉及原创的 P vs NP 猜想。",
+      "sources": [
+        "alphaproof2025"
+      ]
+    },
+    {
+      "id": "T042",
+      "sort": "2025-05-14",
+      "date": "2025-05-14",
+      "era": "ai-prelude",
+      "title": "AlphaEvolve：代码进化与 4×4 复矩阵 48 次乘法",
+      "summary": "AlphaEvolve 由 LLM 生成/进化程序，在 4×4 复矩阵乘法找到 48 次标量乘法的方案，并给出亲吻数等构造；这些属于固定尺寸构造，未给出下界。",
+      "sources": [
+        "alphaevolve2025"
+      ]
+    },
+    {
+      "id": "T043",
+      "sort": "2025-10-15",
+      "date": "2025-10",
+      "era": "ai-prelude",
+      "title": "GPT-5 与 Erdős 问题：文献检索报告",
+      "summary": "GPT-5 相关报告称找到 10 个 Erdős 问题中多数已有解答；文中另有 4 项作者核验的新结果。Bloom 等人在公开讨论中对相关宣传提出批评。",
+      "sources": [
+        "gpt5-erdos2025"
+      ]
+    },
+    {
+      "id": "T044",
+      "sort": "2026-09-23",
+      "date": "2026-09-23",
+      "era": "ai-2026",
+      "title": "OpenAI 同批手稿：UGC 证明与 L=RL=BPL",
+      "summary": "OpenAI 的 openai/math 同日公布《The Unique Games Theorem》和《Exact Derandomization of Logarithmic Space: L=RL=BPL》等手稿；这些材料未纳入本库的独立核验。",
+      "sources": [
+        "openai-ugc",
+        "openai-lrl",
+        "fortnow-yearreview"
+      ]
+    },
+    {
+      "id": "T045",
+      "sort": "2026-10-05",
+      "date": "2026-10-05",
+      "era": "ai-2026",
+      "title": "3SUM 与 APSP：确定性次二次/次三次算法",
+      "summary": "Alman 与 Vassilevska Williams 给出 3SUM 的 O(n^1.9992) 算法和 APSP 的 O(n^2.9995) 算法；摘要列出 3SUM、APSP、Exact Triangle 等假设被推翻。论文称算法最初由 Anthropic 的 Claude 发现，作者负责理解、简化、扩展与撰写。",
+      "sources": [
+        "alman-vvw-2026"
+      ]
+    },
+    {
+      "id": "T046",
+      "sort": "2026-10-16",
+      "date": "2026-10-16",
+      "era": "ai-2026",
+      "title": "OpenAI 称内部模型得到 ETH 反证",
+      "summary": "OpenAI 公告称其模型在 10 月 16 日找到 ETH 的自然语言反证。模型名称/版本未公开；这是机构时间线，独立公众无法回放内部发现过程。",
+      "sources": [
+        "oai-announcement"
+      ]
+    },
+    {
+      "id": "T047",
+      "sort": "2026-10-17",
+      "date": "2026-10-17",
+      "era": "ai-2026",
+      "title": "OpenAI 称 ETH 结果在 Lean 中形式化",
+      "summary": "OpenAI 称在发现次日形式化。lean/docs/378.md 说明：官方 Lean 覆盖较弱的 ρ(n) 时间界与多项式空间；论文 Theorem 1.1 的两张量收缩界不在该开发内。",
+      "sources": [
+        "oai-announcement",
+        "oai-eth-lean"
+      ]
+    },
+    {
+      "id": "T048",
+      "sort": "2026-10-26",
+      "date": "2026-10-26",
+      "era": "ai-2026",
+      "title": "OpenAI 公布 67 页《The Exponential Time Hypothesis is False》",
+      "summary": "对每个固定 k≥2，给出确定性精确计数 #k-CNF 的算法，时间 (n+m)^{O_k(1)}·2^{O_k(n log log n/√log n)}，固定密度时 2^{O_{k,D}(n/√log n)}。它声称否证 ETH、SETH、Gap-ETH、NSETH 等；算法仍为次指数，仍超多项式。",
+      "sources": [
+        "oai-eth-paper",
+        "oai-announcement"
+      ]
+    },
+    {
+      "id": "T049",
+      "sort": "2026-10-26",
+      "date": "2026-10-26",
+      "era": "ai-2026",
+      "title": "Impagliazzo–Paturi–Williams 发起公开审查并说明参与范围",
+      "summary": "Impagliazzo、Paturi 与 Williams 发起公开讨论与论文库；公开信写明 “Our involvement should not be taken as certification of the claim.”",
+      "sources": [
+        "eth-open-letter"
+      ]
+    },
+    {
+      "id": "T050",
+      "sort": "2026-10-27",
+      "date": "2026-10-27 UTC（美西 10-26）",
+      "era": "ai-2026",
+      "title": "Anthropic 单独公布 Claude 的 49 页 ETH 论文",
+      "summary": "《A 2^{o(n)} Time Algorithm for 3-SAT》给出确定性计数 #k-SAT 的 2^{O(min{k² n log log n/√log n, k m/√log m})} 算法，附 Lean 4 开发（直接证明主定理并导出 ETHIsFalse）。论文自述纯渐近：m=5n 时要 n>10^{10,000} 才优于穷举。",
+      "sources": [
+        "anthropic-eth"
+      ]
+    },
+    {
+      "id": "T051",
+      "sort": "2026-10-28",
+      "date": "2026-10-28",
+      "era": "ai-2026",
+      "title": "Fortnow 评 2026 年 ETH 结果",
+      "summary": "Fortnow 在 10-28 的博客中写明未亲自验证证明，并提到 O’Donnell、Kintali 的简化重构；文中说明 2^{o(n)} 算法与一般 NP 问题的关系。",
+      "sources": [
+        "fortnow-eth-blog"
+      ]
+    },
+    {
+      "id": "T052",
+      "sort": "2026-10-31",
+      "date": "2026-10-31",
+      "era": "ai-2026",
+      "title": "ETH 算法界的常数估计",
+      "summary": "Dias–Lima 不评估证明正确性，只对常数作核算：一般界在 C=2/3/10 时约需 n≈10^32、10^126、10^3517 才优于 2^n；固定密度张量收缩界在 log₂(n+m)>10^9 前高于穷举。论文本身称结果为纯渐近。",
+      "sources": [
+        "diaslima"
+      ]
+    },
+    {
+      "id": "T053",
+      "sort": "2026-11-17",
+      "date": "2026-11-17",
+      "era": "ai-2026",
+      "title": "Viola 在 CACM 发表评论",
+      "summary": "Emanuele Viola 在 CACM 博客中讨论 2026 秋季结果与其 P=NP 看法；该文属个人评论。",
+      "sources": [
+        "cacm-viola"
+      ]
+    },
+    {
+      "id": "T054",
+      "sort": "2026-11-23",
+      "date": "2026-11-23 UTC（北京时间 11-24）",
+      "era": "ai-2026",
+      "title": "Anthropic 发布 Claude 的《VP ≠ VNP over every field》及 Lean 证明",
+      "summary": "对 Hamiltonian cycle 多项式在所有域、permanent 在特征 ≠2 的域给出下界（超过 m^{c(log m)^{1/3}} 门），并声称 VP⊊VNP 及近似/边界版本；70 页，附 324 个 Lean 文件。README 明说论文与 Lean 由 AI 撰写、无人类数学家检查，且不解决 P vs NP。",
+      "sources": [
+        "anthropic-vp",
+        "fortnow-vp-blog",
+        "aaronson-vp-blog"
+      ]
+    },
+    {
+      "id": "T055",
+      "sort": "2026-11-24",
+      "date": "2026-11-24 UTC",
+      "era": "ai-2026",
+      "title": "OpenAI 发布《VP and VNP are different》及三篇后续论文",
+      "summary": "首篇给出显式 VNP 族的 exp(Ω((log n)^{5/4})) 边界电路下界；11-24 的《Paths, trees and grids...》给出每个域上的 VF⊊VBP⊊VP⊊VNP，companion 将 HC/permanent（特征≠2）的定量界加强到 exp(c(log N)^2/(log log N)^2)。仓库称结果于 11-06 得到。",
+      "sources": [
+        "oai-vp-first",
+        "oai-vp-paths",
+        "oai-vp-circuits"
+      ]
+    },
+    {
+      "id": "T056",
+      "sort": "2026-11-24",
+      "date": "2026-11-24",
+      "era": "ai-2026",
+      "title": "OpenAI 同日发布矩阵乘法指数、张量几何等手稿",
+      "summary": "OpenAI 还发布《The matrix multiplication exponent is nine fourths》等；Fortnow 在年度回顾中将其列入 2026 年结果。它们不属于 P vs NP 的解答，仅作背景记录。",
+      "sources": [
+        "oai-matrix-9-4",
+        "fortnow-yearreview"
+      ]
+    },
+    {
+      "id": "T057",
+      "sort": "2026-11-26",
+      "date": "2026-11-26",
+      "era": "ai-2026",
+      "title": "VP≠VNP 形式化的公开技术讨论",
+      "summary": "GitHub issue #57 提出论文 Lemma K.3 与 Proposition I.1 的部分表述可更精确；截至检索日 issue 为 open。另有 #63/#64 的陈述桥接与 flat 情形拓展。",
+      "sources": [
+        "issue57-vp"
+      ]
+    },
+    {
+      "id": "T058",
+      "sort": "2026-11-28",
+      "date": "2026-11-28",
+      "era": "ai-2026",
+      "title": "第三方独立复跑 Anthropic 的 VP≠VNP Lean 项目",
+      "summary": "crackergus 在 11-27 复跑官方 Lean 4.33.1 build，报告五条最终定理只依赖 propext/Classical.choice/Quot.sound，Comparator、Lean 内核、nanoda 与原生 ARM64 nanoda 均接受。复跑者明确限定为同一形式化的独立执行，未构成独立形式化或完整的人类语义评审。",
+      "sources": [
+        "pr51-independent-vp"
+      ]
+    },
+    {
+      "id": "T059",
+      "sort": "2026-12-03",
+      "date": "2026-12-03",
+      "era": "ai-2026",
+      "title": "Quanta 与 IBM 对 2026 年结果的报道",
+      "summary": "Quanta 报道两套 VP≠VNP 证明，并写明其与 P vs NP 的关系仍未知；IBM 采访 Fortnow、Williams、Arora、Aaronson 等，讨论两项结果及 P vs NP 的解决时间。",
+      "sources": [
+        "quanta-vp",
+        "ibm-2026"
+      ]
+    },
+    {
+      "id": "T060",
+      "sort": "2026-12-15",
+      "date": "2026-12-15",
+      "era": "ai-2026",
+      "title": "ACM SIGACT News：ETH is Dead, Long Live SH",
+      "summary": "文章以 ETH 被否证为前提，讨论更弱的 SH/Weak ETH 假设与许多 ETH-based 下界的调整。",
+      "sources": [
+        "sigact-sh"
+      ]
+    },
+    {
+      "id": "T061",
+      "sort": "2026-12-16",
+      "date": "2026-12-16",
+      "era": "ai-2026",
+      "title": "Fortnow 发表 2026 年度综述",
+      "summary": "回顾 2026 年的 VP≠VNP、ETH、UGC、L=RL=BPL、ω=9/4 等结果，并讨论 P vs NP 的开放状态与解决时间。",
+      "sources": [
+        "fortnow-yearreview"
+      ]
+    },
+    {
+      "id": "T062",
+      "sort": "2026-12-18",
+      "date": "2026-12-18/19",
+      "era": "ai-2026",
+      "title": "Meucci 预印本讨论 Lean 解码器与论文机器的对应关系",
+      "summary": "Shiva Meucci 的 Hexagon 预印本质疑 Anthropic 的 Fm.ofTree 解码器与论文 §I.1 的机器存在差异，并讨论 OpenAI 的 N^{9/4} 形式化；截至截止日未见维护者公开回应。",
+      "sources": [
+        "meucci-audit"
+      ]
+    },
+    {
+      "id": "T063",
+      "sort": "2026-12-21",
+      "date": "2026-12-21",
+      "era": "ai-2026",
+      "title": "Quanta 报道 ETH 结果及后续讨论",
+      "summary": "Quanta 报道 ETH 被否证后的学界讨论，引述专家的主观概率与对后续研究的评论，并说明 2^{o(n)} 算法与 P vs NP 的关系。",
+      "sources": [
+        "quanta-eth"
+      ]
+    },
+    {
+      "id": "T064",
+      "sort": "2026-12-26",
+      "date": "2026-12-26",
+      "era": "ai-2026",
+      "title": "检索截止：Clay 页面状态与当时公开材料",
+      "summary": "Clay 官方 P vs NP 页面（2026-12-04 修改）在检索日仍标 “Unsolved”；FormalConjectures 的 P_ne_NP 仍为 sorry。2026 年的 ETH 算法与 VP≠VNP 论文列于本时间轴与 [SOURCES.md](SOURCES.md)。",
+      "sources": [
+        "clay-pnp",
+        "clay-rules",
+        "formalconjectures-pnp",
+        "fortnow-yearreview",
+        "ibm-2026"
+      ]
+    }
+  ]
+}
